@@ -1,7 +1,7 @@
 {
   "id": "calendar-lite",
   "name": "Calendar Lite",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "minAppVersion": "1.7.2",
   "description": "A minimal calendar view of your daily notes.",
   "author": "canwdev",

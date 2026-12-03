@@ -28,25 +28,25 @@ export default class CalendarLitePlugin extends Plugin {
 
     this.registerView(VIEW_TYPE_CALENDAR, (leaf) => new CalendarView(leaf));
 
-    this.addRibbonIcon("calendar-with-checkmark", "Open calendar", () => {
+    this.addRibbonIcon("calendar-with-checkmark", "打开日历", () => {
       void this.activateView();
     });
 
     this.addCommand({
       id: "open-calendar-view",
-      name: "Open calendar view",
+      name: "打开日历视图",
       callback: () => void this.activateView(),
     });
 
     this.addCommand({
       id: "open-today-note",
-      name: "Open today's daily note",
+      name: "打开今天的日记",
       callback: () => void this.openDailyNote(window.moment()),
     });
 
     this.addCommand({
       id: "reveal-active-note",
-      name: "Reveal month of active note",
+      name: "定位到当前笔记的月份",
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         const date = file ? dateFromDailyNote(file, getDailyNoteConfig(this.app)) : null;
@@ -107,7 +107,7 @@ export default class CalendarLitePlugin extends Plugin {
       ui.activePath = file.path;
       bump();
     } catch (error) {
-      new Notice(`Could not open the daily note: ${String(error)}`);
+      new Notice(`无法打开日记：${String(error)}`);
     }
   }
 }

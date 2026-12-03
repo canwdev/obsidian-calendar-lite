@@ -18,7 +18,7 @@ class ConfirmModal extends Modal {
     this.contentEl.createEl("p", { text });
     this.contentEl.createDiv("modal-button-container", (buttons) => {
       new Setting(buttons)
-        .addButton((btn) => btn.setButtonText("Cancel").onClick(() => this.close()))
+        .addButton((btn) => btn.setButtonText("取消").onClick(() => this.close()))
         .addButton((btn) =>
           btn
             .setButtonText(cta)

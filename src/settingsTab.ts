@@ -18,18 +18,18 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
 
     if (!isDailyNotesEnabled(this.app)) {
       const banner = containerEl.createDiv("cl-banner");
-      banner.createEl("strong", { text: "Daily Notes is not enabled" });
+      banner.createEl("strong", { text: "没有启用「日记」插件" });
       banner.createEl("p", {
-        text: "Enable the Daily Notes core plugin (or the Periodic Notes community plugin) so the calendar knows where to put your notes.",
+        text: "请启用核心插件「日记」（或社区插件 Periodic Notes），日历才知道该把笔记放到哪里。",
       });
     }
 
     new Setting(containerEl)
-      .setName("Start week on")
-      .setDesc("Which day starts a week in the calendar grid.")
+      .setName("每周起始日")
+      .setDesc("日历网格中，一周从哪一天开始。")
       .addDropdown((dropdown) => {
         const localeFirstDay = window.moment.weekdays()[window.moment.localeData().firstDayOfWeek()];
-        dropdown.addOption("locale", `Locale default (${localeFirstDay})`);
+        dropdown.addOption("locale", `跟随语言环境（${localeFirstDay}）`);
         const localized = window.moment.weekdays();
         WEEK_START_ORDER.forEach((day, i) => {
           dropdown.addOption(day, localized[i]);
@@ -42,8 +42,8 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Words per dot")
-      .setDesc("How many words one dot below a day represents. Set to 0 to hide dots.")
+      .setName("每个圆点代表的词数")
+      .setDesc("日期下方每个圆点代表多少词。设为 0 则不显示圆点。")
       .addText((text) => {
         text.inputEl.type = "number";
         text.inputEl.min = "0";
@@ -57,8 +57,8 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Confirm before creating a new note")
-      .setDesc("Ask for confirmation before a missing daily note is created.")
+      .setName("创建笔记前确认")
+      .setDesc("日记不存在时，创建前先弹窗询问。")
       .addToggle((toggle) => {
         toggle.setValue(this.plugin.settings.confirmBeforeCreate);
         toggle.onChange(async (value) => {
@@ -68,8 +68,8 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Show week numbers")
-      .setDesc("Add a column with the week number on the left of the grid.")
+      .setName("显示周序号")
+      .setDesc("在网格左侧增加一列周序号。")
       .addToggle((toggle) => {
         toggle.setValue(this.plugin.settings.showWeekNumbers);
         toggle.onChange(async (value) => {
@@ -78,11 +78,11 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
         });
       });
 
-    new Setting(containerEl).setName("Calendar content").setHeading();
+    new Setting(containerEl).setName("日历内容").setHeading();
 
     new Setting(containerEl)
-      .setName("Show lunar calendar")
-      .setDesc("Show the lunar day, solar term or festival under each date.")
+      .setName("显示农历")
+      .setDesc("在日期下方显示农历日、节气或节日。")
       .addToggle((toggle) => {
         toggle.setValue(this.plugin.settings.showLunar);
         toggle.onChange(async (value) => {
@@ -92,8 +92,8 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Show holidays")
-      .setDesc("Mark statutory holidays (休) and make-up workdays (班).")
+      .setName("显示节假日")
+      .setDesc("标注法定节假日（休）与调休上班（班）。")
       .addToggle((toggle) => {
         toggle.setValue(this.plugin.settings.showHolidays);
         toggle.onChange(async (value) => {
@@ -103,9 +103,9 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Fetch holidays online")
+      .setName("联网获取节假日")
       .setDesc(
-        "Download holiday data for the visible year from holiday-cn and cache it in the plugin's data.json. Falls back to the built-in data when offline."
+        "从 holiday-cn 下载当前可见年份的节假日数据，并缓存到插件的 data.json。离线或请求失败时回落到内置数据。"
       )
       .addToggle((toggle) => {
         toggle.setValue(this.plugin.settings.autoFetchHolidays);
@@ -116,13 +116,13 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Clear holiday cache")
-      .setDesc("Forget downloaded holiday data and fetch it again on the next render.")
+      .setName("清除节假日缓存")
+      .setDesc("丢弃已下载的节假日数据，下次渲染时重新获取。")
       .addButton((button) => {
-        button.setButtonText("Clear").onClick(() => {
+        button.setButtonText("清除").onClick(() => {
           holidays.clearCache();
           void this.plugin.saveSettings();
-          new Notice("Holiday cache cleared");
+          new Notice("节假日缓存已清除");
         });
       });
   }

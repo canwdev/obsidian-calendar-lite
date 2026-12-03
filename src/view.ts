@@ -18,7 +18,7 @@ export class CalendarView extends ItemView {
   }
 
   getDisplayText(): string {
-    return "Calendar";
+    return "日历";
   }
 
   getIcon(): string {

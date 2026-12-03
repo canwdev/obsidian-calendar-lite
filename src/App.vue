@@ -294,15 +294,15 @@ async function onDayClick(day: Moment, event: MouseEvent): Promise<void> {
       await openFile(file, target);
       bump();
     } catch (error) {
-      new Notice(`Could not create "${notePathFor(day, dailyConfig)}": ${String(error)}`);
+      new Notice(`无法创建「${notePathFor(day, dailyConfig)}」：${String(error)}`);
     }
   };
 
   if (settings.value.confirmBeforeCreate) {
     confirmWithModal(props.app, {
-      title: "New daily note",
-      text: `"${notePathFor(day, dailyConfig)}" does not exist yet. Create it?`,
-      cta: "Create",
+      title: "新建日记",
+      text: `「${notePathFor(day, dailyConfig)}」还不存在，要创建吗？`,
+      cta: "创建",
       onAccept: create,
     });
     return;
@@ -426,7 +426,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="cl">
     <div class="cl-header">
-      <button class="cl-nav" aria-label="Previous month" @click="shiftMonth(-1)">
+      <button class="cl-nav" aria-label="上个月" @click="shiftMonth(-1)">
         <svg class="cl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path :d="CHEVRON_LEFT" />
         </svg>
@@ -434,13 +434,13 @@ onBeforeUnmount(() => {
       <button
         class="cl-title"
         :class="{ 'is-open': pickerOpen }"
-        title="Pick a month"
+        title="选择月份"
         @click="openPicker"
       >
         <span class="cl-title-main">{{ monthLabel }}</span>
         <span class="cl-title-sub">{{ ganZhiLabel }}</span>
       </button>
-      <button class="cl-nav" aria-label="Next month" @click="shiftMonth(1)">
+      <button class="cl-nav" aria-label="下个月" @click="shiftMonth(1)">
         <svg class="cl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path :d="CHEVRON_RIGHT" />
         </svg>
@@ -450,7 +450,7 @@ onBeforeUnmount(() => {
 
       <div v-if="pickerOpen" class="cl-picker" @click.stop>
         <div class="cl-picker-head">
-          <button class="cl-nav" aria-label="Previous year" @click="shiftPickerYear(-1)">
+          <button class="cl-nav" aria-label="上一年" @click="shiftPickerYear(-1)">
             <svg class="cl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path :d="CHEVRON_LEFT" />
             </svg>
@@ -458,7 +458,7 @@ onBeforeUnmount(() => {
           <button class="cl-picker-year" @click="toggleYearList">
             {{ pickerYear }}
           </button>
-          <button class="cl-nav" aria-label="Next year" @click="shiftPickerYear(1)">
+          <button class="cl-nav" aria-label="下一年" @click="shiftPickerYear(1)">
             <svg class="cl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path :d="CHEVRON_RIGHT" />
             </svg>
