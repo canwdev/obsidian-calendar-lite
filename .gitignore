@@ -123,3 +123,6 @@ $RECYCLE.BIN/
 
 # dev preview harness output
 /.preview/
+
+# local agent workspace
+/.workbuddy/
