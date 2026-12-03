@@ -23,6 +23,20 @@ bun run build && cp dist/main.js dist/manifest.json dist/styles.css \
 
 `main.js` 改完 hot-reload 即可生效；**`styles.css` 只在启动时读一次，改了必须重载 Obsidian**。
 
+## 发版
+
+推 tag 即触发 `.github/workflows/release.yml`：`bun install --frozen-lockfile` → typecheck → build →
+校验 `tag`/`manifest.json`/`package.json` 三处版本一致、`dist/` 三件产物齐全、无 `process.`、CJS 结尾 →
+打出 `calendar-lite-<版本>.zip` 并连同三个文件发布 Release。
+
+```bash
+# 先把 manifest.json 与 package.json 的 version 改成 0.3.0
+git tag 0.3.0 && git push origin 0.3.0
+```
+
+tag 名去掉可选的 `v` 前缀后必须与 `version` **逐字相等**，否则 CI 直接失败（目录安装链接也靠这个对齐）。
+已发布的 tag 不要重打，改完发一个更大的版本号。
+
 ## 目录
 
 ```

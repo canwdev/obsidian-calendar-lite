@@ -2,6 +2,8 @@
 
 Obsidian 插件：右侧边栏的月历，点日期打开或创建当天的 Daily Note。
 
+![Calendar Lite](docs/screenshot.png)
+
 ## 功能
 
 - 月视图；点标题弹出月份选择器（年 / 月 / 今天）
@@ -16,6 +18,12 @@ Obsidian 插件：右侧边栏的月历，点日期打开或创建当天的 Dail
 - 今天有描边、当前笔记高亮，标题下显示干支与生肖，可选周序号列
 
 ## 安装
+
+从 [Releases](https://github.com/canwdev/obsidian-calendar-lite/releases) 下载最新的
+`calendar-lite-<版本>.zip`，解压到 `<vault>/.obsidian/plugins/calendar-lite/`，重启 Obsidian
+后在设置 → 第三方插件里启用。目录里至少要有 `main.js`、`manifest.json`、`styles.css` 三个文件。
+
+从源码构建：
 
 ```bash
 bun install && bun run build
@@ -48,4 +56,4 @@ bun install && bun run build
 
 ## 许可
 
-MIT
+MIT，见 [LICENSE](./LICENSE)。

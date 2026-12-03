@@ -1,0 +1,122 @@
+/build/
+/dist/
+/out/
+/bin/
+/release/
+/releases/
+/artifacts/
+/.mygo/
+
+node_modules
+
+# ------------------------------------------------------------
+# test prod
+# ------------------------------------------------------------
+/coverage/
+/test-results/
+/test-reports/
+/debug-frames/
+/debug-shots/
+/profiles/
+coverage.out
+coverage-*.out
+coverage.html
+coverage-*.html
+junit.xml
+*.pprof
+*.prof
+*.trace
+
+# ------------------------------------------------------------
+# logs
+# ------------------------------------------------------------
+/logs/
+/tmp/
+/temp/
+/work/
+/scratch/
+/.cache/
+*.log
+*.log.*
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+
+# ------------------------------------------------------------
+# env
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.*.sample
+!.env.template
+!.env.*.template
+
+/.secrets/
+/signing-local/
+*.private.key
+*.private.pem
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+
+# ------------------------------------------------------------
+# Editor cfg
+# ------------------------------------------------------------
+.idea/
+*.iml
+.vs/
+.history/
+*.swp
+*.swo
+.#*
+\#*\#
+
+# VS Code cfg
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/*.code-snippets
+
+# ------------------------------------------------------------
+# macOS
+# ------------------------------------------------------------
+.DS_Store
+.AppleDouble/
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+.TemporaryItems/
+
+# ------------------------------------------------------------
+# Windows
+# ------------------------------------------------------------
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------
+# Linux
+# ------------------------------------------------------------
+.directory
+.nfs*
+
+
+# ------------------------------------------------------------
+# Agents
+# ------------------------------------------------------------
+/.learnings
