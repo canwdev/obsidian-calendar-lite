@@ -31,24 +31,11 @@ bun install && bun run build
 
 把 `dist/` 整个复制到 `<vault>/.obsidian/plugins/calendar-lite/`，然后在 Obsidian 设置里启用。
 
-## 设置
-
-| 项 | 说明 |
-| --- | --- |
-| Start week on | 每周起始日（跟随 locale 或指定周几） |
-| Words per dot | 每个圆点代表的词数，0 = 不显示圆点 |
-| Confirm before creating a new note | 创建日记前确认 |
-| Show week numbers | 左侧周序号列 |
-| Show lunar calendar | 农历 / 节气 / 节日小字 |
-| Show holidays | 节假日与调休标记 |
-| Fetch holidays online | 联网获取并缓存节假日 |
-| Clear holiday cache | 清空已缓存的节假日 |
-
 ## 节假日数据
 
 内置数据来自 `lunar-typescript` 的 `HolidayUtil`，离线可用，覆盖到 2027 年。
 
-开启「Fetch holidays online」后按需从 [holiday-cn](https://github.com/NateScarlet/holiday-cn) 拉取当前可见年份（国务院公告发布后即有），并持久化到插件的 `data.json`：缓存 7 天，往年不重复请求；请求失败或离线时静默回落到内置数据，404（公告未发布）等一天再试。
+开启「联网获取节假日」后按需从 [holiday-cn](https://github.com/NateScarlet/holiday-cn) 拉取当前可见年份（国务院公告发布后即有），并持久化到插件的 `data.json`：缓存 7 天，往年不重复请求；请求失败或离线时静默回落到内置数据，404（公告未发布）等一天再试。
 
 ## 开发
 
