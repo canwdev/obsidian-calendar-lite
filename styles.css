@@ -1,0 +1,353 @@
+/* ---------- layout ---------- */
+
+.cl-view {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cl {
+  position: relative;
+  padding: 8px 12px 12px;
+  user-select: none;
+}
+
+/*
+ * Obsidian (>= 1.9) styles every <button> via `button:not(.clickable-icon)`,
+ * which outranks a plain `.cl-day` class selector. Everything here is custom
+ * UI, so wipe those defaults explicitly. Day cells are <div role="button"> and
+ * are unaffected by that rule.
+ */
+.cl button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: var(--font-ui-smaller);
+  font-weight: inherit;
+  border-radius: var(--radius-s);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cl-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.cl .cl-title {
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 4px;
+}
+
+.cl .cl-title:hover,
+.cl .cl-title.is-open {
+  background: var(--background-modifier-hover);
+}
+
+.cl-title-main {
+  font-size: var(--font-ui-medium);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cl-title-sub {
+  font-size: 9px;
+  line-height: 1.2;
+  color: var(--text-faint);
+}
+
+.cl .cl-nav {
+  width: 26px;
+  height: 26px;
+  color: var(--text-muted);
+}
+
+.cl-nav-icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+
+.cl .cl-nav:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* ---------- grid ---------- */
+
+.cl-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.cl-grid.has-weeknum {
+  grid-template-columns: 1.4em repeat(7, minmax(0, 1fr));
+}
+
+.cl-weekday {
+  padding-bottom: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.cl-weeknum {
+  font-size: 10px;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.cl-weeknum-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- day cell ---------- */
+
+.cl-day {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  height: 44px;
+  padding: 6px 1px 0;
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  cursor: pointer;
+  transition: background-color 80ms ease-in;
+}
+
+.cl-day:hover {
+  background: var(--background-modifier-hover);
+}
+
+.cl-day:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.cl-daynum {
+  font-size: var(--font-ui-smaller);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-caption {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 9px;
+  line-height: 1.15;
+  color: var(--text-faint);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cl-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.cl-badge.is-off {
+  color: var(--color-red, #e93147);
+}
+
+.cl-badge.is-work {
+  color: var(--text-faint);
+}
+
+.cl-day.is-rest .cl-daynum {
+  color: var(--color-red, #e93147);
+}
+
+.cl-day.is-outside .cl-daynum,
+.cl-day.is-outside .cl-caption {
+  opacity: 0.45;
+}
+
+.cl-day.is-today .cl-daynum {
+  font-weight: 700;
+}
+
+.cl-day.is-today::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+  pointer-events: none;
+}
+
+.cl-day.is-active {
+  background: var(--interactive-accent);
+}
+
+.cl-day.is-active .cl-daynum,
+.cl-day.is-active .cl-caption,
+.cl-day.is-active .cl-badge {
+  color: var(--text-on-accent);
+}
+
+.cl-day.is-active::after {
+  display: none;
+}
+
+/* ---------- dots ---------- */
+
+.cl-dots {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cl-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.cl-day.is-outside .cl-dot {
+  opacity: 0.6;
+}
+
+.cl-day.is-active .cl-dot {
+  background: var(--text-on-accent);
+}
+
+/* ---------- month picker ---------- */
+
+.cl-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+.cl-picker {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 4px);
+  left: -4px;
+  right: -4px;
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--background-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.cl-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cl .cl-picker-year {
+  min-width: 84px;
+  padding: 4px 10px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  font-size: var(--font-ui-small);
+}
+
+.cl .cl-picker-year:hover {
+  background: var(--background-modifier-hover);
+}
+
+.cl-month-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.cl .cl-month {
+  padding: 7px 0;
+  background: var(--background-secondary);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.cl .cl-month:hover {
+  background: var(--background-modifier-hover);
+}
+
+.cl .cl-month.is-selected {
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.cl-year-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 168px;
+  padding-right: 2px;
+  overflow-y: auto;
+}
+
+.cl .cl-year {
+  padding: 5px 0;
+  border-radius: 4px;
+}
+
+.cl .cl-year:hover {
+  background: var(--background-modifier-hover);
+}
+
+.cl .cl-year.is-selected {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.cl .cl-today-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 0;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+}
+
+.cl .cl-today-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ---------- settings ---------- */
+
+.cl-banner {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-m);
+  background: var(--background-modifier-error);
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+}
+
+.cl-banner p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}

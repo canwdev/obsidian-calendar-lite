@@ -1,0 +1,10 @@
+{
+  "id": "calendar-lite",
+  "name": "Calendar Lite",
+  "version": "0.2.4",
+  "minAppVersion": "1.7.2",
+  "description": "A minimal calendar view of your daily notes.",
+  "author": "canwdev",
+  "authorUrl": "https://github.com/canwdev",
+  "isDesktopOnly": false
+}
