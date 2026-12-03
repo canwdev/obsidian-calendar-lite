@@ -43,6 +43,7 @@ const INDEX_HTML = `<!doctype html>
         --text-faint: #999999;
         --text-on-accent: #ffffff;
         --interactive-accent: #7852ee;
+        --text-accent: #7852ee;
         --color-red: #e93147;
       }
       body {
