@@ -10,9 +10,7 @@ export type WeekStart =
 
 export interface CalendarLiteSettings {
   weekStart: WeekStart;
-  wordsPerDot: number;
   confirmBeforeCreate: boolean;
-  showWeekNumbers: boolean;
   /** 日期下方显示农历 / 节气 / 节日 */
   showLunar: boolean;
   /** 显示法定节假日与调休标记 */
@@ -23,9 +21,7 @@ export interface CalendarLiteSettings {
 
 export const DEFAULT_SETTINGS: CalendarLiteSettings = {
   weekStart: "locale",
-  wordsPerDot: 250,
   confirmBeforeCreate: true,
-  showWeekNumbers: false,
   showLunar: true,
   showHolidays: true,
   autoFetchHolidays: true,

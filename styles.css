@@ -91,27 +91,11 @@
   gap: 2px;
 }
 
-.cl-grid.has-weeknum {
-  grid-template-columns: 1.4em repeat(7, minmax(0, 1fr));
-}
-
 .cl-weekday {
   padding-bottom: 4px;
   font-size: var(--font-ui-smaller);
   color: var(--text-faint);
   text-align: center;
-}
-
-.cl-weeknum {
-  font-size: 10px;
-  color: var(--text-faint);
-  text-align: center;
-}
-
-.cl-weeknum-cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /* ---------- day cell ---------- */
@@ -213,7 +197,7 @@
 
 .cl-dots {
   position: absolute;
-  bottom: 3px;
+  bottom: 6px;
   left: 0;
   right: 0;
   display: flex;

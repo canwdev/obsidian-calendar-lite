@@ -78,7 +78,7 @@ styles.css         全部样式；SFC 里不写 <style>
 
 它生成的内容包括：stub 掉的 `obsidian` 模块（含 mock vault、`internalPlugins` 的 daily-notes 配置）、`window.moment`、一组样例日记，以及**刻意保留的 `button:not(.clickable-icon)` 规则**——没有它测不出坑 1。mock 的 `vault.create()` 会像真实库一样，父文件夹不存在就抛错，所以能测出坑 7。
 
-可用的 query：`?month=2026-10`、`?picker=1`、`?weeknum=1`、`?lunar=0`、`?holiday=0`、`?locale=en`（默认 zh-cn）、`?format=YYYY/MM/YYYY-MM-DD`（嵌套路径）、`?click=2026-12-05`（模拟点某一天，走创建/打开流程）。
+可用的 query：`?month=2026-10`、`?picker=1`、`?lunar=0`、`?holiday=0`、`?locale=en`（默认 zh-cn）、`?format=YYYY/MM/YYYY-MM-DD`（嵌套路径）、`?click=2026-12-05`（模拟点某一天，走创建/打开流程）。
 
 截图自查：`chrome --headless=new --force-device-scale-factor=2 --window-size=330,430 --screenshot=out.png --virtual-time-budget=4000 <url>`。
 

@@ -11,7 +11,7 @@ import { Keymap, Notice } from "obsidian";
 import type { App as ObsidianApp, PaneType, TFile } from "obsidian";
 import type { Moment } from "moment";
 
-import { DAY_KEY_FORMAT, DEFAULT_WORDS_PER_DOT, MAX_DOTS } from "./constants";
+import { DAY_KEY_FORMAT } from "./constants";
 import {
   countWords,
   ensureDailyNote,
@@ -34,7 +34,8 @@ const viewMonth = ref<Moment>(
 );
 ui.revealedMonth = null;
 
-const dots = ref<Record<string, number>>({});
+/** 有内容的日记：只用来点亮一个圆点，不表示数量 */
+const dots = ref<Set<string>>(new Set());
 const settings = computed(() => ui.settings ?? DEFAULT_SETTINGS);
 
 const config = computed(() => {
@@ -68,29 +69,14 @@ const monthLabel = computed(() => {
 });
 
 const ganZhiLabel = computed(() => {
+  if (!settings.value.showLunar) return "";
   const text = lunarText(viewMonth.value.clone().date(15));
   return isZh.value ? `${text.ganZhi}年 · ${text.zodiac}` : `${text.ganZhi} · ${text.zodiac}`;
 });
 
 interface WeekRow {
   key: string;
-  week: number;
   days: Moment[];
-}
-
-/**
- * Week number relative to the week containing Jan 1st, honouring the configured
- * week start instead of the locale's (which moment uses by default).
- */
-function weekNumber(day: Moment, weekStartDay: number): number {
-  const startOfWeek = day
-    .clone()
-    .subtract((day.day() - weekStartDay + 7) % 7, "day");
-  const jan1 = startOfWeek.clone().startOf("year");
-  const firstWeekStart = jan1
-    .clone()
-    .subtract((jan1.day() - weekStartDay + 7) % 7, "day");
-  return Math.floor(startOfWeek.diff(firstWeekStart, "day") / 7) + 1;
 }
 
 const rows = computed<WeekRow[]>(() => {
@@ -104,11 +90,7 @@ const rows = computed<WeekRow[]>(() => {
     const days = Array.from({ length: 7 }, (_, j) =>
       gridStart.clone().add(i + j, "day")
     );
-    out.push({
-      key: dayKey(days[0]),
-      week: weekNumber(days[0], weekStartDow.value),
-      days,
-    });
+    out.push({ key: dayKey(days[0]), days });
   }
   return out;
 });
@@ -173,8 +155,8 @@ function metaOf(day: Moment): DayMeta {
   return dayMeta.value[dayKey(day)] ?? { caption: "", badge: "", rest: false };
 }
 
-function dotsFor(day: Moment): number {
-  return dots.value[dayKey(day)] ?? 0;
+function hasDot(day: Moment): boolean {
+  return dots.value.has(dayKey(day));
 }
 
 function isOutside(day: Moment): boolean {
@@ -318,21 +300,15 @@ let dotsToken = 0;
 async function refreshDots(): Promise<void> {
   const token = ++dotsToken;
   const cfg = config.value;
-  const perDot = settings.value.wordsPerDot ?? DEFAULT_WORDS_PER_DOT;
-  if (perDot <= 0) {
-    if (token === dotsToken) dots.value = {};
-    return;
-  }
+  const next = new Set<string>();
 
-  const next: Record<string, number> = {};
   await Promise.all(
     flatDays.value.map(async (day) => {
       const file = getDailyNoteFile(props.app, day, cfg);
       if (!file) return;
       try {
         const text = await props.app.vault.cachedRead(file);
-        const count = Math.floor(countWords(text) / perDot);
-        next[dayKey(day)] = Math.min(Math.max(count, 1), MAX_DOTS);
+        if (countWords(text) > 0) next.add(dayKey(day));
       } catch {
         /* file disappeared mid-flight */
       }
@@ -342,11 +318,7 @@ async function refreshDots(): Promise<void> {
   if (token === dotsToken) dots.value = next;
 }
 
-watch(
-  [flatDays, () => ui.revision, () => settings.value.wordsPerDot],
-  () => void refreshDots(),
-  { immediate: true }
-);
+watch([flatDays, () => ui.revision], () => void refreshDots(), { immediate: true });
 
 /** Make sure holiday data for every year on screen is available. */
 watch(
@@ -438,7 +410,7 @@ onBeforeUnmount(() => {
         @click="openPicker"
       >
         <span class="cl-title-main">{{ monthLabel }}</span>
-        <span class="cl-title-sub">{{ ganZhiLabel }}</span>
+        <span v-if="ganZhiLabel" class="cl-title-sub">{{ ganZhiLabel }}</span>
       </button>
       <button class="cl-nav" aria-label="下个月" @click="shiftMonth(1)">
         <svg class="cl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -493,18 +465,12 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="cl-grid" :class="{ 'has-weeknum': settings.showWeekNumbers }">
-      <template v-if="settings.showWeekNumbers">
-        <div class="cl-weekday cl-weeknum" />
-      </template>
+    <div class="cl-grid">
       <div v-for="(label, i) in weekdayLabels" :key="i" class="cl-weekday">
         {{ label }}
       </div>
 
       <template v-for="row in rows" :key="row.key">
-        <div v-if="settings.showWeekNumbers" class="cl-weeknum cl-weeknum-cell">
-          {{ row.week }}
-        </div>
         <div
           v-for="day in row.days"
           :key="dayKey(day)"
@@ -533,8 +499,8 @@ onBeforeUnmount(() => {
           >
             {{ metaOf(day).badge }}
           </span>
-          <span v-if="dotsFor(day)" class="cl-dots">
-            <span v-for="n in dotsFor(day)" :key="n" class="cl-dot" />
+          <span v-if="hasDot(day)" class="cl-dots">
+            <span class="cl-dot" />
           </span>
         </div>
       </template>

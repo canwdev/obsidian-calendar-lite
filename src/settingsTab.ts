@@ -42,38 +42,12 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("每个圆点代表的词数")
-      .setDesc("日期下方每个圆点代表多少词。设为 0 则不显示圆点。")
-      .addText((text) => {
-        text.inputEl.type = "number";
-        text.inputEl.min = "0";
-        text.inputEl.style.width = "6em";
-        text.setValue(String(this.plugin.settings.wordsPerDot));
-        text.onChange(async (value) => {
-          const parsed = Number(value);
-          this.plugin.settings.wordsPerDot = Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
-          await this.plugin.saveSettings();
-        });
-      });
-
-    new Setting(containerEl)
       .setName("创建笔记前确认")
       .setDesc("日记不存在时，创建前先弹窗询问。")
       .addToggle((toggle) => {
         toggle.setValue(this.plugin.settings.confirmBeforeCreate);
         toggle.onChange(async (value) => {
           this.plugin.settings.confirmBeforeCreate = value;
-          await this.plugin.saveSettings();
-        });
-      });
-
-    new Setting(containerEl)
-      .setName("显示周序号")
-      .setDesc("在网格左侧增加一列周序号。")
-      .addToggle((toggle) => {
-        toggle.setValue(this.plugin.settings.showWeekNumbers);
-        toggle.onChange(async (value) => {
-          this.plugin.settings.showWeekNumbers = value;
           await this.plugin.saveSettings();
         });
       });
@@ -99,31 +73,34 @@ export class CalendarLiteSettingTab extends PluginSettingTab {
         toggle.onChange(async (value) => {
           this.plugin.settings.showHolidays = value;
           await this.plugin.saveSettings();
+          this.display();
         });
       });
 
-    new Setting(containerEl)
-      .setName("联网获取节假日")
-      .setDesc(
-        "从 holiday-cn 下载当前可见年份的节假日数据，并缓存到插件的 data.json。离线或请求失败时回落到内置数据。"
-      )
-      .addToggle((toggle) => {
-        toggle.setValue(this.plugin.settings.autoFetchHolidays);
-        toggle.onChange(async (value) => {
-          this.plugin.settings.autoFetchHolidays = value;
-          await this.plugin.saveSettings();
+    if (this.plugin.settings.showHolidays) {
+      new Setting(containerEl)
+        .setName("联网获取节假日")
+        .setDesc(
+          "从 holiday-cn 下载当前可见年份的节假日数据，并缓存到插件的 data.json。离线或请求失败时回落到内置数据。"
+        )
+        .addToggle((toggle) => {
+          toggle.setValue(this.plugin.settings.autoFetchHolidays);
+          toggle.onChange(async (value) => {
+            this.plugin.settings.autoFetchHolidays = value;
+            await this.plugin.saveSettings();
+          });
         });
-      });
 
-    new Setting(containerEl)
-      .setName("清除节假日缓存")
-      .setDesc("丢弃已下载的节假日数据，下次渲染时重新获取。")
-      .addButton((button) => {
-        button.setButtonText("清除").onClick(() => {
-          holidays.clearCache();
-          void this.plugin.saveSettings();
-          new Notice("节假日缓存已清除");
+      new Setting(containerEl)
+        .setName("清除节假日缓存")
+        .setDesc("丢弃已下载的节假日数据，下次渲染时重新获取。")
+        .addButton((button) => {
+          button.setButtonText("清除").onClick(() => {
+            holidays.clearCache();
+            void this.plugin.saveSettings();
+            new Notice("节假日缓存已清除");
+          });
         });
-      });
+    }
   }
 }

@@ -73,7 +73,15 @@ export default class CalendarLitePlugin extends Plugin {
     };
     const { holidays: holidayCache, ...rest } = data;
 
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, rest);
+    // Only keep keys that still exist in DEFAULT_SETTINGS, so settings removed
+    // in an update do not linger in data.json forever.
+    const settings: CalendarLiteSettings = { ...DEFAULT_SETTINGS };
+    const target = settings as unknown as Record<string, unknown>;
+    for (const key of Object.keys(target)) {
+      if (key in rest) target[key] = rest[key];
+    }
+
+    this.settings = settings;
     holidays.load(holidayCache);
     holidays.autoFetch = this.settings.autoFetchHolidays;
     ui.settings = this.settings;

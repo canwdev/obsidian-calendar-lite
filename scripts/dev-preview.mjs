@@ -6,7 +6,7 @@
  *   bun run dev:preview
  *   bun run dev:preview -- --port 5179
  *
- * Query parameters: ?month=2026-10  ?locale=en  ?weeknum=1  ?picker=1  ?lunar=0  ?holiday=0
+ * Query parameters: ?month=2026-10  ?locale=en  ?picker=1  ?lunar=0  ?holiday=0
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -247,9 +247,7 @@ const app = {
 
 ui.settings = {
   weekStart: (params.get("weekStart") as any) ?? "monday",
-  wordsPerDot: 200,
   confirmBeforeCreate: false,
-  showWeekNumbers: params.get("weeknum") === "1",
   showLunar: params.get("lunar") !== "0",
   showHolidays: params.get("holiday") !== "0",
   autoFetchHolidays: false,
@@ -307,5 +305,5 @@ server.printUrls();
 console.log(
   "  try: http://localhost:" +
     server.config.server.port +
-    "/?month=2026-10  |  ?month=2026-12&picker=1  |  ?weeknum=1\n"
+    "/?month=2026-10  |  ?month=2026-12&picker=1\n"
 );
