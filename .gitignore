@@ -120,3 +120,6 @@ $RECYCLE.BIN/
 # Agents
 # ------------------------------------------------------------
 /.learnings
+
+# dev preview harness output
+/.preview/

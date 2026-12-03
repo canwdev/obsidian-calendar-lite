@@ -2,7 +2,7 @@
 
 Obsidian 插件：右侧边栏的月历，点日期打开或创建当天的 Daily Note。
 
-![Calendar Lite](docs/screenshot.png)
+![Calendar Lite](docs/screenshot.webp)
 
 ## 功能
 
