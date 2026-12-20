@@ -143,11 +143,3 @@ export async function ensureDailyNote(
     throw error;
   }
 }
-
-/** Rough word count: latin words + individual CJK characters, frontmatter skipped. */
-export function countWords(text: string): number {
-  const body = text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
-  const cjk = body.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g);
-  const latin = body.match(/[A-Za-z0-9_\u00c0-\u024f'’-]+/g);
-  return (cjk?.length ?? 0) + (latin?.length ?? 0);
-}

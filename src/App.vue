@@ -13,7 +13,6 @@ import type { Moment } from "moment";
 
 import { DAY_KEY_FORMAT } from "./constants";
 import {
-  countWords,
   ensureDailyNote,
   getDailyNoteConfig,
   getDailyNoteFile,
@@ -34,7 +33,7 @@ const viewMonth = ref<Moment>(
 );
 ui.revealedMonth = null;
 
-/** 有内容的日记：只用来点亮一个圆点，不表示数量 */
+/** 已创建的日记：只用来点亮一个圆点，不表示内容量 */
 const dots = ref<Set<string>>(new Set());
 const settings = computed(() => ui.settings ?? DEFAULT_SETTINGS);
 
@@ -302,18 +301,9 @@ async function refreshDots(): Promise<void> {
   const cfg = config.value;
   const next = new Set<string>();
 
-  await Promise.all(
-    flatDays.value.map(async (day) => {
-      const file = getDailyNoteFile(props.app, day, cfg);
-      if (!file) return;
-      try {
-        const text = await props.app.vault.cachedRead(file);
-        if (countWords(text) > 0) next.add(dayKey(day));
-      } catch {
-        /* file disappeared mid-flight */
-      }
-    })
-  );
+  for (const day of flatDays.value) {
+    if (getDailyNoteFile(props.app, day, cfg)) next.add(dayKey(day));
+  }
 
   if (token === dotsToken) dots.value = next;
 }
@@ -379,6 +369,7 @@ function onVisibilityChange(): void {
   if (document.visibilityState === "visible") {
     refreshToday();
     scheduleMidnight();
+    bump();
   }
 }
 

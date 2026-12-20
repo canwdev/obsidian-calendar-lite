@@ -28,10 +28,6 @@ export default class CalendarLitePlugin extends Plugin {
 
     this.registerView(VIEW_TYPE_CALENDAR, (leaf) => new CalendarView(leaf));
 
-    this.addRibbonIcon("calendar-with-checkmark", "打开日历", () => {
-      void this.activateView();
-    });
-
     this.addCommand({
       id: "open-calendar-view",
       name: "打开日历视图",
@@ -60,7 +56,9 @@ export default class CalendarLitePlugin extends Plugin {
 
     this.addSettingTab(new CalendarLiteSettingTab(this.app, this));
 
-    this.app.workspace.onLayoutReady(() => void this.activateView());
+    // Put the calendar tab next to the native Outline in the right sidebar,
+    // without revealing the sidebar (which would pop it open on mobile launch).
+    this.app.workspace.onLayoutReady(() => void this.ensureCalendarLeaf());
   }
 
   onunload(): void {
@@ -99,11 +97,18 @@ export default class CalendarLitePlugin extends Plugin {
     await this.saveData({ ...this.settings, holidays: holidays.serialize() });
   }
 
+  private async ensureCalendarLeaf(): Promise<void> {
+    await this.app.workspace.ensureSideLeaf(VIEW_TYPE_CALENDAR, "right", {
+      reveal: false,
+      active: false,
+    });
+  }
+
   /** Opens the calendar in the right sidebar, creating the leaf on first use. */
   async activateView(): Promise<void> {
     await this.app.workspace.ensureSideLeaf(VIEW_TYPE_CALENDAR, "right", {
       reveal: true,
-      active: false,
+      active: true,
     });
   }
 
